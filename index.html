@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DevQA: A premium, soft, and warm natural chatbot interface answering engineering and developer FAQs using NLP similarity matching.">
+  <title>DevQA // Engineering & Developer FAQ</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Space+Grotesk:wght@300..700&family=JetBrains+Mono:wght@300..600&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome for Premium Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container" id="appContainer">
+    
+    <!-- Sidebar / Control Panel (Soft Earth-Beige) -->
+    <aside class="sidebar" id="sidebarContainer">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-accent">//</span> DEVQA
+        </div>
+        <button class="icon-btn sidebar-toggle-btn" id="sidebarToggleCloseBtn" title="Close Sidebar">
+          <i class="fa-solid fa-angle-left"></i>
+        </button>
+      </div>
+
+      <div class="system-status">
+        <div class="status-indicator">
+          <span class="status-dot status-active" id="statusDot"></span>
+          <span class="status-label" id="statusLabel">SYSTEM: ONLINE</span>
+        </div>
+        <div class="engine-badge" id="engineBadge">NLP ENGINE</div>
+      </div>
+
+      <!-- FAQ Category Selector Panel -->
+      <div class="sidebar-section">
+        <h3 class="section-title">FAQ Categories</h3>
+        <div class="persona-options">
+          <button class="persona-btn active" id="personaGeneralBtn" data-persona="general">
+            <i class="fa-solid fa-code-branch"></i>
+            <div class="persona-info">
+              <span class="persona-name">General Dev FAQ</span>
+              <span class="persona-desc">Git, CI/CD, compilers, APIs</span>
+            </div>
+          </button>
+          <button class="persona-btn" id="personaSystemsBtn" data-persona="systems">
+            <i class="fa-solid fa-server"></i>
+            <div class="persona-info">
+              <span class="persona-name">System Design FAQ</span>
+              <span class="persona-desc">SQL vs NoSQL, Docker, MVC</span>
+            </div>
+          </button>
+          <button class="persona-btn" id="personaPracticesBtn" data-persona="practices">
+            <i class="fa-solid fa-circle-check"></i>
+            <div class="persona-info">
+              <span class="persona-name">Career & Practices</span>
+              <span class="persona-desc">Clean code, SOLID, Agile</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- History Panel -->
+      <div class="sidebar-section history-section">
+        <div class="history-header">
+          <h3 class="section-title">Saved Sessions</h3>
+          <button class="text-link-btn" id="clearHistoryBtn" title="Clear all history">Clear</button>
+        </div>
+        <div class="history-list" id="historyListContainer">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="sidebar-footer">
+        <button class="action-btn-secondary" id="openSettingsBtn">
+          <i class="fa-solid fa-circle-info"></i> API Configurations
+        </button>
+        <div class="footer-version">v1.1.0 // BY ANTIGRAVITY</div>
+      </div>
+    </aside>
+
+    <!-- Main Chat Workspace (Soft Alabaster & Warm Earth Tone accents) -->
+    <main class="chat-workspace">
+      <!-- Chat Header -->
+      <header class="chat-header">
+        <div class="header-left">
+          <button class="icon-btn sidebar-trigger-btn" id="sidebarToggleOpenBtn" title="Open Sidebar">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="chat-title-info">
+            <h1 class="chat-title" id="chatTitle">General Dev FAQ</h1>
+            <p class="chat-subtitle" id="chatSubtitle">Established secure local NLP link</p>
+          </div>
+        </div>
+        
+        <div class="header-right">
+          <button class="icon-btn" id="soundToggleBtn" title="Toggle Read Aloud (TTS)">
+            <i class="fa-solid fa-volume-xmark"></i>
+          </button>
+          <button class="icon-btn" id="exportChatBtn" title="Export Chat Log">
+            <i class="fa-solid fa-download"></i>
+          </button>
+          <button class="icon-btn" id="newChatBtn" title="New Conversation">
+            <i class="fa-solid fa-plus"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Messages Window -->
+      <div class="chat-messages-container" id="chatMessagesContainer">
+        <!-- Message bubbles dynamically populated here -->
+        
+        <!-- Welcome Message (Initial State) -->
+        <div class="welcome-screen" id="welcomeScreen">
+          <div class="welcome-logo">
+            <i class="fa-solid fa-book-open"></i>
+          </div>
+          <h2>SYSTEM DEPLOYED // DEVQA</h2>
+          <p>Welcome to DevQA, an NLP-powered FAQ assistant. Preprocessing inputs with NLTK tokenization & lemmatization, and matching your query against our developer index using Cosine Similarity metrics.</p>
+          <div class="welcome-actions">
+            <button class="welcome-action-chip" onclick="setInputAndFocus('What is Git and how does it work?')">
+              What is Git and how does it work?
+            </button>
+            <button class="welcome-action-chip" onclick="setInputAndFocus('What is the difference between SQL and NoSQL databases?')">
+              SQL vs NoSQL databases differences
+            </button>
+            <button class="welcome-action-chip" onclick="setInputAndFocus('What are the SOLID principles?')">
+              Explain the SOLID principles
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Typing Indicator -->
+      <div class="typing-indicator-container hidden" id="typingIndicator">
+        <div class="typing-indicator-bubble">
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+        </div>
+        <span class="typing-text">DevQA is analyzing similarities...</span>
+      </div>
+
+      <!-- Input Footer -->
+      <footer class="chat-input-container">
+        <div class="input-actions-bar">
+          <div class="word-counter" id="wordCounter">0 chars</div>
+          <div class="keyboard-tip">Press Enter to send, Shift+Enter for new line</div>
+        </div>
+        
+        <div class="input-row">
+          <button class="icon-btn speech-btn" id="speechInputBtn" title="Speak to Chat (STT)">
+            <i class="fa-solid fa-microphone"></i>
+          </button>
+          
+          <textarea 
+            id="chatInputField" 
+            placeholder="Type your developer/engineering question..." 
+            rows="1"
+            maxlength="2000"
+          ></textarea>
+          
+          <button class="send-btn" id="sendBtn" title="Transmit message">
+            <span class="send-text">Send</span>
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- API Settings Modal -->
+  <div class="modal-overlay hidden" id="settingsModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>API CONFIGURATION</h2>
+        <button class="icon-btn modal-close-btn" id="closeSettingsBtn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">
+          By default, DevQA matches queries against our **Local FAQ Index** using NLTK cosine similarity. 
+          Configure your API keys here to fall back to generative LLM models when no local matches are found.
+        </p>
+        
+        <div class="input-group">
+          <label for="geminiKeyField">Gemini API Key</label>
+          <input type="password" id="geminiKeyField" placeholder="AIzaSy... (Saved in session)">
+        </div>
+
+        <div class="input-group">
+          <label for="openaiKeyField">OpenAI API Key</label>
+          <input type="password" id="openaiKeyField" placeholder="sk-proj-... (Saved in session)">
+        </div>
+
+        <div class="modal-alert">
+          <i class="fa-solid fa-circle-exclamation"></i>
+          <span>Keys are stored locally in session storage and passed securely only to your local Python Flask server.</span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="action-btn-secondary" id="clearKeysBtn">Clear Keys</button>
+        <button class="send-btn" id="saveKeysBtn"><span class="send-text">Save Changes</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sound Synth / Speech Alert -->
+  <div class="tts-hud hidden" id="ttsHud">
+    <i class="fa-solid fa-volume-high wave-animation"></i> Reading response aloud...
+  </div>
+
+  <!-- Custom script -->
+  <script src="app.js"></script>
+</body>
+</html>
